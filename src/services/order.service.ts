@@ -6,15 +6,15 @@ const prisma = new PrismaClient();
 
 export const getOrdersWithFilters = async (filters: OrderFilterDto, userId: number) => {
   const {
-    page = 1,
-    limit = 5,
+    offset,
+    limit,
     searchText,
     status,
     startDate,
     endDate
+
   } = filters;
 
-  const skip = (page - 1) * limit;
 
   
   const where: any = {
@@ -37,9 +37,10 @@ export const getOrdersWithFilters = async (filters: OrderFilterDto, userId: numb
   
   const [orders, totalCount] = await Promise.all([
     prisma.orders.findMany({
-      where:{
-        id:userId
-      },
+      orderBy:{id:"asc"},
+    where, 
+    skip: offset,
+    take:limit,
       include: {
         product: {
           select: {
@@ -58,7 +59,7 @@ export const getOrdersWithFilters = async (filters: OrderFilterDto, userId: numb
   return {
     data: orders,
     pagination: {
-      page,
+      offset,
       limit,
       totalCount,
       totalPages: Math.ceil(totalCount / limit)

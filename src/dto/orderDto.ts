@@ -9,8 +9,8 @@ productId:number
 }
 export interface OrderFilterDto {
   userId?: number;
-  page?: number;
-  limit?: number;
+  offset: number;
+  limit: number ;
   status?: string;
   searchText?: string;
   startDate?: Date ;

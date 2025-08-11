@@ -12,7 +12,6 @@ export const getOrdersController = async (req: AuthRequest, res: Response) => {
 
     const filters: OrderFilterDto = req.body;
 
-    // Validate startDate and endDate if provided
     if (filters.startDate && isNaN(new Date(filters.startDate).getTime())) {
       return res.status(400).json({ message: "Invalid startDate format" });
     }
