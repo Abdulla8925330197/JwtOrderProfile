@@ -13,7 +13,7 @@ export interface OrderFilterDto {
   limit: number ;
   status?: string;
   searchText?: string;
-  startDate?: Date ;
+   startDate?: Date ;
 productId?:number
   endDate?: Date;
 } 

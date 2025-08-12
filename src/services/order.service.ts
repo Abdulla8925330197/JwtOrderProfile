@@ -15,7 +15,8 @@ export const getOrdersWithFilters = async (filters: OrderFilterDto, userId: numb
 
   } = filters;
 
-
+const page = offset||1;
+const skip = (page-1)*limit
   
   const where: any = {
     userId,
@@ -39,7 +40,7 @@ export const getOrdersWithFilters = async (filters: OrderFilterDto, userId: numb
     prisma.orders.findMany({
       orderBy:{id:"asc"},
     where, 
-    skip: offset,
+    skip,
     take:limit,
       include: {
         product: {
